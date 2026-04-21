@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>DTE El Salvador — Despacho Jurídico</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --navy:   #1a2744;
+    --gold:   #c9a84c;
+    --gold-lt:#f0d080;
+    --teal:   #0e6b6b;
+    --cream:  #faf8f4;
+    --ink:    #1e1e1e;
+    --muted:  #6b7280;
+    --border: #d4c9a8;
+    --red:    #c0392b;
+    --green:  #1a6b45;
+    --white:  #ffffff;
+    --shadow: 0 4px 24px rgba(26,39,68,.13);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:'DM Sans',sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    min-height:100vh;
+  }
+
+  /* ── TOP BAR ── */
+  .topbar{
+    background:var(--navy);
+    padding:0 32px;
+    display:flex;align-items:center;justify-content:space-between;
+    height:56px;
+    position:sticky;top:0;z-index:100;
+    box-shadow:0 2px 12px rgba(0,0,0,.25);
+  }
+  .topbar-logo{
+    font-family:'Playfair Display',serif;
+    color:var(--gold);
+    font-size:1.15rem;
+    letter-spacing:.04em;
+  }
+  .topbar-badge{
+    background:rgba(201,168,76,.15);
+    border:1px solid var(--gold);
+    color:var(--gold);
+    font-size:.72rem;
+    font-weight:600;
+    padding:3px 10px;
+    border-radius:20px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+  }
+
+  /* ── TABS ── */
+  .tab-bar{
+    background:var(--white);
+    border-bottom:2px solid var(--border);
+    display:flex;padding:0 32px;
+    gap:0;
+    overflow-x:auto;
+  }
+  .tab{
+    padding:14px 22px;
+    font-size:.87rem;font-weight:500;
+    color:var(--muted);
+    cursor:pointer;
+    border-bottom:3px solid transparent;
+    white-space:nowrap;
+    transition:all .2s;
+  }
+  .tab:hover{color:var(--navy);}
+  .tab.active{
+    color:var(--navy);
+    border-bottom-color:var(--gold);
+    font-weight:600;
+  }
+
+  .tab-content{display:none;}
+  .tab-content.active{display:block;}
+
+  /* ── LAYOUT ── */
+  .container{max-width:1060px;margin:0 auto;padding:32px 24px;}
+
+  /* ── SECTION ── */
+  .section{
+    background:var(--white);
+    border-radius:12px;
+    border:1px solid var(--border);
+    box-shadow:var(--shadow);
+    margin-bottom:24px;
+    overflow:hidden;
+  }
+  .section-head{
+    background:var(--navy);
+    padding:14px 22px;
+    display:flex;align-items:center;gap:10px;
+  }
+  .section-head.gold{background:var(--gold);}
+  .section-head.teal{background:var(--teal);}
+  .section-head h3{
+    font-family:'Playfair Display',serif;
+    font-size:1rem;
+    color:var(--white);
+    font-weight:600;
+  }
+  .section-head.gold h3{color:var(--navy);}
+  .section-body{padding:20px 22px;}
+
+  /* ── GRID ── */
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;}
+  .grid-4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:14px;}
+  .span-2{grid-column:span 2;}
+  .span-3{grid-column:span 3;}
+  .span-4{grid-column:span 4;}
+  @media(max-width:700px){
+    .grid-2,.grid-3,.grid-4{grid-template-columns:1fr;}
+    .span-2,.span-3,.span-4{grid-column:span 1;}
+  }
+
+  /* ── FORM ── */
+  .field{display:flex;flex-direction:column;gap:5px;}
+  label{
+    font-size:.78rem;font-weight:600;
+    color:var(--navy);
+    letter-spacing:.04em;
+    text-transform:uppercase;
+  }
+  label span.req{color:var(--red);margin-left:2px;}
+  input,select,textarea{
+    border:1.5px solid var(--border);
+    border-radius:7px;
+    padding:9px 12px;
+    font-family:'DM Sans',sans-serif;
+    font-size:.9rem;
+    color:var(--ink);
+    background:var(--cream);
+    transition:border .2s,box-shadow .2s;
+    width:100%;
+  }
+  input:focus,select:focus,textarea:focus{
+    outline:none;
+    border-color:var(--gold);
+    box-shadow:0 0 0 3px rgba(201,168,76,.18);
+    background:var(--white);
+  }
+  textarea{resize:vertical;min-height:60px;}
+  .readonly-field{
+    border:1.5px dashed var(--border);
+    border-radius:7px;
+    padding:9px 12px;
+    font-family:'DM Mono',monospace;
+    font-size:.82rem;
+    color:var(--muted);
+    background:#f5f5f0;
+    min-height:36px;
+  }
+
+  /* ── SERVICES TABLE ── */
+  .tbl-wrap{overflow-x:auto;}
+  table{width:100%;border-collapse:collapse;font-size:.87rem;}
+  thead tr{background:var(--navy);color:var(--white);}
+  thead th{
+    padding:11px 10px;
+    text-align:left;font-weight:600;
+    font-size:.78rem;letter-spacing:.05em;
+    text-transform:uppercase;
+  }
+  tbody tr{border-bottom:1px solid var(--border);}
+  tbody tr:nth-child(even){background:#faf8f4;}
+  tbody tr:hover{background:rgba(201,168,76,.07);}
+  tbody td{padding:8px 6px;vertical-align:middle;}
+  tbody td input,tbody td select{
+    border:1px solid #ddd;
+    border-radius:5px;
+    padding:6px 8px;
+    font-size:.85rem;
+    background:var(--white);
+    width:100%;
+  }
+  .tbl-num{
+    width:34px;text-align:center;
+    font-weight:700;color:var(--muted);
+    font-size:.8rem;
+  }
+  .tbl-delete{
+    background:none;border:none;cursor:pointer;
+    color:#ccc;font-size:1.1rem;
+    padding:4px 8px;border-radius:4px;
+    transition:color .2s;
+  }
+  .tbl-delete:hover{color:var(--red);}
+
+  /* ── TOTALS ── */
+  .totals-box{
+    background:var(--navy);
+    border-radius:10px;
+    padding:20px 24px;
+    display:grid;grid-template-columns:1fr auto;
+    gap:10px 32px;
+    align-items:center;
+  }
+  .total-row{display:contents;}
+  .total-label{
+    color:rgba(255,255,255,.7);
+    font-size:.88rem;font-weight:500;
+  }
+  .total-value{
+    font-family:'DM Mono',monospace;
+    color:var(--white);
+    font-size:1rem;
+    font-weight:500;
+    text-align:right;
+  }
+  .total-row.grand .total-label{
+    color:var(--gold-lt);
+    font-size:1rem;font-weight:700;
+  }
+  .total-row.grand .total-value{
+    color:var(--gold-lt);
+    font-size:1.3rem;font-weight:700;
+  }
+
+  /* ── BUTTONS ── */
+  .btn{
+    display:inline-flex;align-items:center;gap:7px;
+    padding:10px 20px;
+    border-radius:8px;
+    font-family:'DM Sans',sans-serif;
+    font-size:.88rem;font-weight:600;
+    cursor:pointer;
+    border:none;
+    transition:all .2s;
+  }
+  .btn-primary{
+    background:var(--navy);color:var(--white);
+  }
+  .btn-primary:hover{background:#253660;transform:translateY(-1px);box-shadow:0 4px 12px rgba(26,39,68,.3);}
+  .btn-gold{
+    background:var(--gold);color:var(--navy);
+  }
+  .btn-gold:hover{background:var(--gold-lt);transform:translateY(-1px);}
+  .btn-outline{
+    background:transparent;
+    border:1.5px solid var(--border);
+    color:var(--navy);
+  }
+  .btn-outline:hover{border-color:var(--navy);}
+  .btn-green{background:var(--green);color:var(--white);}
+  .btn-green:hover{background:#155538;}
+  .btn-sm{padding:6px 14px;font-size:.82rem;}
+
+  /* ── DTE STATUS FIELDS ── */
+  .dte-grid{
+    display:grid;grid-template-columns:1fr 1fr;gap:14px;
+  }
+  .dte-field{
+    background:#f0ece4;
+    border:1.5px dashed var(--border);
+    border-radius:8px;
+    padding:12px 14px;
+  }
+  .dte-field label{color:var(--muted);}
+  .dte-field .val{
+    font-family:'DM Mono',monospace;
+    font-size:.82rem;
+    color:var(--navy);
+    margin-top:4px;
+    word-break:break-all;
+  }
+  .badge{
+    display:inline-block;
+    padding:3px 10px;
+    border-radius:20px;
+    font-size:.75rem;font-weight:700;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+  }
+  .badge-pending{background:#fef3c7;color:#92400e;}
+  .badge-ok{background:#d1fae5;color:#065f46;}
+  .badge-error{background:#fee2e2;color:#991b1b;}
+
+  /* ── REGISTER TABLE ── */
+  .reg-table{font-size:.83rem;}
+  .reg-table thead tr{background:var(--teal);}
+  .reg-table td,.reg-table th{padding:9px 10px;}
+
+  /* ── ACTIONS BAR ── */
+  .actions{
+    display:flex;gap:12px;flex-wrap:wrap;
+    margin-top:8px;
+  }
+
+  /* ── PRINT ── */
+  .print-preview{
+    background:var(--white);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:32px;
+    margin-top:16px;
+    display:none;
+  }
+  .print-preview.show{display:block;}
+  .preview-header{
+    display:flex;justify-content:space-between;align-items:flex-start;
+    border-bottom:2px solid var(--navy);
+    padding-bottom:16px;margin-bottom:16px;
+  }
+  .preview-title{
+    font-family:'Playfair Display',serif;
+    font-size:1.4rem;color:var(--navy);font-weight:700;
+  }
+  .preview-sub{font-size:.82rem;color:var(--muted);margin-top:4px;}
+  .preview-seal{
+    background:var(--navy);color:var(--white);
+    border-radius:8px;padding:8px 16px;
+    font-size:.75rem;text-align:center;
+  }
+  .preview-seal .seal-label{color:var(--gold);font-weight:700;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;}
+  .preview-block{margin-bottom:16px;}
+  .preview-block h4{
+    font-size:.72rem;font-weight:700;color:var(--muted);
+    text-transform:uppercase;letter-spacing:.08em;
+    margin-bottom:6px;border-bottom:1px solid var(--border);padding-bottom:4px;
+  }
+  .preview-block p{font-size:.88rem;line-height:1.6;}
+  .preview-tbl{width:100%;border-collapse:collapse;font-size:.84rem;margin-top:12px;}
+  .preview-tbl th{background:var(--navy);color:var(--white);padding:8px 10px;text-align:left;font-size:.78rem;}
+  .preview-tbl td{padding:7px 10px;border-bottom:1px solid var(--border);}
+  .preview-tbl tr:nth-child(even){background:#faf8f4;}
+  .preview-total{text-align:right;margin-top:12px;font-weight:700;font-size:1rem;color:var(--navy);}
+  .preview-qr{
+    text-align:center;margin-top:16px;padding-top:16px;
+    border-top:1px dashed var(--border);
+    font-size:.75rem;color:var(--muted);
+  }
+
+  /* ── TOAST ── */
+  .toast{
+    position:fixed;bottom:28px;right:28px;
+    background:var(--navy);color:var(--white);
+    padding:12px 20px;border-radius:10px;
+    font-size:.88rem;font-weight:500;
+    box-shadow:0 8px 24px rgba(0,0,0,.25);
+    display:none;align-items:center;gap:8px;
+    z-index:999;animation:slideUp .3s ease;
+  }
+  .toast.show{display:flex;}
+  @keyframes slideUp{from{transform:translateY(20px);opacity:0}to{transform:translateY(0);opacity:1}}
+
+  /* ── CATALOG ── */
+  .cat-card{
+    border:1.5px solid var(--border);
+    border-radius:9px;padding:14px 16px;
+    background:var(--white);
+    cursor:pointer;
+    transition:all .2s;
+    display:flex;justify-content:space-between;align-items:center;
+  }
+  .cat-card:hover{border-color:var(--gold);box-shadow:0 2px 10px rgba(201,168,76,.2);transform:translateY(-1px);}
+  .cat-name{font-weight:600;font-size:.9rem;color:var(--navy);}
+  .cat-price{font-family:'DM Mono',monospace;color:var(--gold);font-weight:700;font-size:.95rem;}
+  .cat-note{font-size:.78rem;color:var(--muted);margin-top:2px;}
+
+  .tip{
+    background:#fffbeb;border:1px solid #fcd34d;
+    border-radius:8px;padding:12px 16px;
+    font-size:.84rem;color:#78350f;
+    margin-bottom:16px;line-height:1.5;
+  }
+  .tip strong{color:#92400e;}
+
+  @media print{
+    .topbar,.tab-bar,.actions,.btn,.section:not(#section-preview){display:none!important;}
+    .print-preview{display:block!important;}
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-logo">⚖ DTE · Despacho Jurídico</div>
+  <div class="topbar-badge">El Salvador · DGII</div>
+</div>
+
+<!-- TABS -->
+<div class="tab-bar">
+  <div class="tab active" onclick="showTab('factura',this)">📄 Factura DTE</div>
+  <div class="tab" onclick="showTab('clientes',this)">👥 Clientes</div>
+  <div class="tab" onclick="showTab('servicios',this)">⚖ Servicios</div>
+  <div class="tab" onclick="showTab('registro',this)">📋 Registro DTE</div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     TAB 1 — FACTURA DTE
+══════════════════════════════════════════════════════════ -->
+<div id="tab-factura" class="tab-content active">
+<div class="container">
+
+  <div class="tip">
+    <strong>💡 Instrucciones:</strong> Complete los campos a continuación, luego ingrese los mismos datos en
+    <strong>factura.gob.sv</strong>. Esta herramienta le ayuda a organizar y validar la información antes de
+    enviarla al sistema de Hacienda. Los campos UUID, Número de Control y Sello son generados por Hacienda.
+  </div>
+
+  <!-- EMISOR -->
+  <div class="section">
+    <div class="section-head">
+      <h3>▌ Datos del Emisor (Abogado)</h3>
+    </div>
+    <div class="section-body">
+      <div class="grid-3">
+        <div class="field span-2"><label>Nombre / Razón Social <span class="req">*</span></label>
+          <input id="e_nombre" type="text" placeholder="Lic. Juan Pérez Morales" oninput="saveLocal()"/></div>
+        <div class="field"><label>Tipo de DTE <span class="req">*</span></label>
+          <select id="e_tipo" onchange="saveLocal()">
+            <option value="01">01 — Factura Electrónica</option>
+            <option value="03">03 — Crédito Fiscal (CCF)</option>
+            <option value="14">14 — Sujeto Excluido</option>
+          </select>
+        </div>
+        <div class="field"><label>NIT <span class="req">*</span></label>
+          <input id="e_nit" type="text" placeholder="0614-XXXXXX-XXX-X" oninput="saveLocal()"/></div>
+        <div class="field"><label>NRC</label>
+          <input id="e_nrc" type="text" placeholder="XXXXXX-X" oninput="saveLocal()"/></div>
+        <div class="field"><label>Actividad Económica</label>
+          <input id="e_actividad" type="text" value="Servicios Jurídicos" oninput="saveLocal()"/></div>
+        <div class="field span-2"><label>Dirección <span class="req">*</span></label>
+          <input id="e_direccion" type="text" placeholder="Col. San Benito, San Salvador" oninput="saveLocal()"/></div>
+        <div class="field"><label>Teléfono</label>
+          <input id="e_tel" type="text" placeholder="2222-3333" oninput="saveLocal()"/></div>
+        <div class="field span-2"><label>Correo Electrónico</label>
+          <input id="e_email" type="email" placeholder="despacho@ejemplo.com.sv" oninput="saveLocal()"/></div>
+        <div class="field"><label>Cód. Establecimiento</label>
+          <input id="e_estab" type="text" value="0001" oninput="saveLocal()"/></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RECEPTOR -->
+  <div class="section">
+    <div class="section-head teal">
+      <h3>▌ Datos del Receptor (Cliente)</h3>
+    </div>
+    <div class="section-body">
+      <div class="grid-4">
+        <div class="field"><label>Tipo Documento <span class="req">*</span></label>
+          <select id="r_tipoDoc" onchange="saveLocal()">
+            <option>DUI</option><option>NIT</option>
+            <option>Pasaporte</option><option>Carné de Residente</option>
+          </select>
+        </div>
+        <div class="field"><label>Número Documento <span class="req">*</span></label>
+          <input id="r_numDoc" type="text" placeholder="00000000-0" oninput="saveLocal()"/></div>
+        <div class="field"><label>¿Contribuyente? <span class="req">*</span></label>
+          <select id="r_contrib" onchange="saveLocal()">
+            <option value="no">No (Persona Natural)</option>
+            <option value="si">Sí (Empresa/Profesional)</option>
+          </select>
+        </div>
+        <div class="field"><label>Tipo de Persona</label>
+          <select id="r_tipoPers" onchange="saveLocal()">
+            <option>Natural</option><option>Jurídica</option>
+          </select>
+        </div>
+        <div class="field span-2"><label>Nombre Completo / Razón Social <span class="req">*</span></label>
+          <input id="r_nombre" type="text" placeholder="María López García" oninput="saveLocal()"/></div>
+        <div class="field span-2"><label>Correo Electrónico <span class="req">*</span></label>
+          <input id="r_email" type="email" placeholder="cliente@email.com" oninput="saveLocal()"/></div>
+        <div class="field"><label>Teléfono</label>
+          <input id="r_tel" type="text" placeholder="7777-8888" oninput="saveLocal()"/></div>
+        <div class="field span-3"><label>Dirección</label>
+          <input id="r_dir" type="text" placeholder="Dirección completa" oninput="saveLocal()"/></div>
+        <div class="field"><label>Departamento</label>
+          <select id="r_depto" onchange="saveLocal()">
+            <option>San Salvador</option><option>Santa Ana</option><option>San Miguel</option>
+            <option>La Libertad</option><option>Sonsonate</option><option>Usulután</option>
+            <option>La Unión</option><option>Ahuachapán</option><option>Chalatenango</option>
+            <option>Cuscatlán</option><option>La Paz</option><option>Cabañas</option>
+            <option>Morazán</option><option>San Vicente</option>
+          </select>
+        </div>
+        <div class="field"><label>Municipio</label>
+          <input id="r_muni" type="text" placeholder="Municipio" oninput="saveLocal()"/></div>
+        <div class="field"><label>NRC del receptor</label>
+          <input id="r_nrc" type="text" placeholder="Solo si es contribuyente" oninput="saveLocal()"/></div>
+        <div class="field"><label>NIT del receptor</label>
+          <input id="r_nit" type="text" placeholder="Solo si aplica" oninput="saveLocal()"/></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DETALLE SERVICIOS -->
+  <div class="section">
+    <div class="section-head gold">
+      <h3>▌ Detalle de Servicios Legales</h3>
+    </div>
+    <div class="section-body">
+      <div class="tbl-wrap">
+        <table id="services-table">
+          <thead>
+            <tr>
+              <th class="tbl-num">#</th>
+              <th style="min-width:220px">Descripción del Servicio</th>
+              <th style="width:80px">Cantidad</th>
+              <th style="width:130px">Precio Unit. ($)</th>
+              <th style="width:90px">% IVA</th>
+              <th style="width:130px">Subtotal ($)</th>
+              <th style="width:40px"></th>
+            </tr>
+          </thead>
+          <tbody id="services-body"></tbody>
+        </table>
+      </div>
+      <div class="actions" style="margin-top:12px">
+        <button class="btn btn-outline btn-sm" onclick="addRow()">+ Agregar servicio</button>
+        <button class="btn btn-outline btn-sm" onclick="showTab('servicios',null)">📋 Ver catálogo</button>
+      </div>
+
+      <!-- TOTALES -->
+      <div style="margin-top:20px">
+        <div class="totals-box">
+          <div class="total-row">
+            <div class="total-label">Subtotal sin IVA</div>
+            <div class="total-value" id="tot-sub">$0.00</div>
+          </div>
+          <div class="total-row">
+            <div class="total-label">IVA (13%)</div>
+            <div class="total-value" id="tot-iva">$0.00</div>
+          </div>
+          <div class="total-row grand">
+            <div class="total-label">TOTAL A PAGAR</div>
+            <div class="total-value" id="tot-total">$0.00</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTROL DTE -->
+  <div class="section">
+    <div class="section-head" style="background:#5a3e2b">
+      <h3>▌ Control DTE — Datos generados por Hacienda</h3>
+    </div>
+    <div class="section-body">
+      <div class="dte-grid">
+        <div class="dte-field">
+          <label>Código de Generación (UUID)</label>
+          <div class="val" id="dte-uuid">— Pendiente de envío a Hacienda —</div>
+        </div>
+        <div class="dte-field">
+          <label>Número de Control</label>
+          <div class="val" id="dte-numctrl">— Se genera automáticamente —</div>
+        </div>
+        <div class="dte-field">
+          <label>Sello de Recepción</label>
+          <div class="val" id="dte-sello">— Asignado por DGII tras validar —</div>
+        </div>
+        <div class="dte-field">
+          <label>Fecha y Hora de Emisión</label>
+          <div class="val" id="dte-fecha">—</div>
+        </div>
+        <div class="dte-field">
+          <label>Estado</label>
+          <div class="val"><span class="badge badge-pending" id="dte-estado">Borrador</span></div>
+        </div>
+        <div class="dte-field">
+          <label>Ambiente</label>
+          <div class="val">
+            <select onchange="saveLocal()" id="dte-ambiente" style="border:1px solid #ccc;border-radius:5px;padding:4px 8px;font-size:.82rem;background:white">
+              <option value="pruebas">🧪 Pruebas</option>
+              <option value="prod">✅ Producción</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:12px;font-size:.8rem;color:var(--muted);">
+        ⓘ Una vez enviado en <strong>factura.gob.sv</strong>, copie aquí el UUID, Número de Control y Sello de Recepción para su registro.
+      </div>
+    </div>
+  </div>
+
+  <!-- ACCIONES FINALES -->
+  <div class="actions" style="margin-bottom:40px">
+    <button class="btn btn-gold" onclick="generatePreview()">👁 Vista previa DTE</button>
+    <button class="btn btn-green" onclick="saveToRegister()">💾 Guardar en Registro</button>
+    <button class="btn btn-primary" onclick="exportJSON()">📤 Exportar JSON</button>
+    <button class="btn btn-outline" onclick="clearForm()">🗑 Limpiar formulario</button>
+  </div>
+
+  <!-- PRINT PREVIEW -->
+  <div class="print-preview" id="print-area"></div>
+
+</div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     TAB 2 — CLIENTES
+══════════════════════════════════════════════════════════ -->
+<div id="tab-clientes" class="tab-content">
+<div class="container">
+  <div class="section">
+    <div class="section-head"><h3>👥 Catálogo de Clientes</h3></div>
+    <div class="section-body">
+      <div class="grid-3" style="margin-bottom:16px">
+        <div class="field span-2"><label>Nombre / Razón Social <span class="req">*</span></label>
+          <input id="cl_nombre" type="text" placeholder="Nombre completo o empresa"/></div>
+        <div class="field"><label>Tipo Documento</label>
+          <select id="cl_tipo"><option>DUI</option><option>NIT</option><option>Pasaporte</option></select></div>
+        <div class="field"><label>Número Documento</label>
+          <input id="cl_doc" type="text" placeholder="00000000-0"/></div>
+        <div class="field"><label>Correo</label>
+          <input id="cl_email" type="email" placeholder="correo@ejemplo.com"/></div>
+        <div class="field"><label>Teléfono</label>
+          <input id="cl_tel" type="text" placeholder="7777-8888"/></div>
+        <div class="field span-3"><label>Dirección</label>
+          <input id="cl_dir" type="text" placeholder="Dirección completa"/></div>
+        <div class="field"><label>¿Contribuyente?</label>
+          <select id="cl_contrib"><option value="no">No</option><option value="si">Sí</option></select></div>
+      </div>
+      <button class="btn btn-gold" onclick="addClient()">+ Agregar cliente</button>
+      <div style="margin-top:20px">
+        <div class="tbl-wrap">
+          <table class="reg-table">
+            <thead><tr><th>#</th><th>Nombre</th><th>Documento</th><th>Correo</th><th>Teléfono</th><th>Contribuyente</th><th></th></tr></thead>
+            <tbody id="clients-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     TAB 3 — SERVICIOS
+══════════════════════════════════════════════════════════ -->
+<div id="tab-servicios" class="tab-content">
+<div class="container">
+  <div class="section">
+    <div class="section-head teal"><h3>⚖ Catálogo de Servicios Legales</h3></div>
+    <div class="section-body">
+      <div class="grid-3" style="margin-bottom:16px">
+        <div class="field span-2"><label>Descripción del Servicio <span class="req">*</span></label>
+          <input id="sv_desc" type="text" placeholder="Ej: Asesoría legal en materia civil"/></div>
+        <div class="field"><label>Precio ($) <span class="req">*</span></label>
+          <input id="sv_precio" type="number" placeholder="0.00" step="0.01"/></div>
+        <div class="field"><label>% IVA</label>
+          <select id="sv_iva"><option value="13">13% (Gravado)</option><option value="0">0% (Exento)</option></select></div>
+        <div class="field span-2"><label>Notas</label>
+          <input id="sv_nota" type="text" placeholder="Ej: Por hora, por contrato..."/></div>
+      </div>
+      <button class="btn btn-gold" onclick="addService()">+ Agregar servicio</button>
+      <div style="margin-top:20px" id="services-catalog-list"></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     TAB 4 — REGISTRO DTE
+══════════════════════════════════════════════════════════ -->
+<div id="tab-registro" class="tab-content">
+<div class="container">
+  <div class="section">
+    <div class="section-head"><h3>📋 Registro de DTE Emitidos</h3></div>
+    <div class="section-body">
+      <div class="actions" style="margin-bottom:16px">
+        <button class="btn btn-outline btn-sm" onclick="exportRegisterCSV()">⬇ Exportar CSV</button>
+        <button class="btn btn-outline btn-sm" onclick="clearRegister()">🗑 Limpiar registro</button>
+      </div>
+      <div class="tbl-wrap">
+        <table class="reg-table">
+          <thead>
+            <tr>
+              <th>#</th><th>Fecha</th><th>Tipo</th><th>Cliente</th>
+              <th>Subtotal</th><th>IVA</th><th>Total</th><th>Estado</th><th></th>
+            </tr>
+          </thead>
+          <tbody id="register-body"></tbody>
+          <tfoot>
+            <tr style="background:var(--navy);color:white;font-weight:700">
+              <td colspan="4" style="padding:10px;text-align:right">TOTALES:</td>
+              <td style="padding:10px;font-family:'DM Mono',monospace" id="reg-tsub">$0.00</td>
+              <td style="padding:10px;font-family:'DM Mono',monospace" id="reg-tiva">$0.00</td>
+              <td style="padding:10px;font-family:'DM Mono',monospace" id="reg-ttot">$0.00</td>
+              <td colspan="2"></td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ── DATA ──────────────────────────────────────────────────────────────────
+let rows = [];
+let clients = [];
+let services = [
+  {desc:"Consultoría legal general",precio:150,iva:13,nota:"Por hora"},
+  {desc:"Redacción de contrato",precio:300,iva:13,nota:"Por contrato"},
+  {desc:"Representación judicial civil",precio:500,iva:13,nota:"Por audiencia"},
+  {desc:"Poder notarial",precio:200,iva:13,nota:"Incluye autenticación"},
+  {desc:"Asesoría laboral",precio:120,iva:13,nota:"Por consulta"},
+  {desc:"Trámite de herencia",precio:800,iva:13,nota:"Proceso completo"},
+  {desc:"Divorcio de mutuo acuerdo",precio:600,iva:13,nota:"Proceso completo"},
+  {desc:"Demanda civil",precio:700,iva:13,nota:"Presentación + seguimiento"},
+  {desc:"Legalizaciones y apostillas",precio:100,iva:13,nota:"Por documento"},
+];
+let register = [];
+
+// ── TABS ──────────────────────────────────────────────────────────────────
+function showTab(name, el){
+  document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('tab-'+name).classList.add('active');
+  if(el) el.classList.add('active');
+  if(name==='servicios') renderServicesCatalog();
+  if(name==='clientes') renderClients();
+  if(name==='registro') renderRegister();
+}
+
+// ── ROWS ──────────────────────────────────────────────────────────────────
+function addRow(desc='',qty=1,price=0,iva=13){
+  rows.push({desc,qty,price,iva});
+  renderRows();
+}
+function removeRow(i){rows.splice(i,1);renderRows();}
+
+function renderRows(){
+  const tb = document.getElementById('services-body');
+  tb.innerHTML='';
+  rows.forEach((r,i)=>{
+    const sub = r.qty * r.price;
+    const ivaAmt = sub * r.iva/100;
+    const tot = sub + ivaAmt;
+    tb.innerHTML += `<tr>
+      <td class="tbl-num">${i+1}</td>
+      <td><input type="text" value="${r.desc}" placeholder="Descripción del servicio"
+          onchange="rows[${i}].desc=this.value;updateTotals()"/></td>
+      <td><input type="number" value="${r.qty}" min="1" style="width:60px"
+          onchange="rows[${i}].qty=+this.value;renderRows()"/></td>
+      <td><input type="number" value="${r.price}" step="0.01" min="0" style="width:100px"
+          onchange="rows[${i}].price=+this.value;renderRows()"/></td>
+      <td><select onchange="rows[${i}].iva=+this.value;renderRows()">
+          <option value="13" ${r.iva==13?'selected':''}>13%</option>
+          <option value="0" ${r.iva==0?'selected':''}>0%</option>
+        </select></td>
+      <td style="font-family:'DM Mono',monospace;font-weight:600;color:var(--navy);text-align:center">
+          $${tot.toFixed(2)}</td>
+      <td><button class="tbl-delete" onclick="removeRow(${i})">✕</button></td>
+    </tr>`;
+  });
+  updateTotals();
+}
+
+function updateTotals(){
+  let sub=0,ivaAmt=0;
+  rows.forEach(r=>{const s=r.qty*r.price;sub+=s;ivaAmt+=s*r.iva/100;});
+  document.getElementById('tot-sub').textContent='$'+sub.toFixed(2);
+  document.getElementById('tot-iva').textContent='$'+ivaAmt.toFixed(2);
+  document.getElementById('tot-total').textContent='$'+(sub+ivaAmt).toFixed(2);
+}
+
+// ── SERVICES CATALOG ──────────────────────────────────────────────────────
+function addService(){
+  const desc=document.getElementById('sv_desc').value.trim();
+  const precio=+document.getElementById('sv_precio').value;
+  const iva=+document.getElementById('sv_iva').value;
+  const nota=document.getElementById('sv_nota').value.trim();
+  if(!desc){toast('⚠ Ingrese la descripción del servicio');return;}
+  services.push({desc,precio,iva,nota});
+  document.getElementById('sv_desc').value='';
+  document.getElementById('sv_precio').value='';
+  document.getElementById('sv_nota').value='';
+  renderServicesCatalog();
+  toast('✅ Servicio agregado al catálogo');
+}
+function removeService(i){services.splice(i,1);renderServicesCatalog();}
+function useService(i){
+  const s=services[i];
+  addRow(s.desc,1,s.precio,s.iva);
+  showTab('factura',document.querySelectorAll('.tab')[0]);
+  toast('✅ Servicio agregado a la factura');
+}
+function renderServicesCatalog(){
+  const el=document.getElementById('services-catalog-list');
+  if(!el)return;
+  el.innerHTML='<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">'
+    +services.map((s,i)=>`
+    <div class="cat-card">
+      <div>
+        <div class="cat-name">${s.desc}</div>
+        <div class="cat-note">${s.nota} · IVA ${s.iva}%</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px">
+        <div class="cat-price">$${s.precio.toFixed(2)}</div>
+        <button class="btn btn-gold btn-sm" onclick="useService(${i})">+ Usar</button>
+        <button class="tbl-delete" onclick="removeService(${i})">✕</button>
+      </div>
+    </div>`).join('')+'</div>';
+}
+
+// ── CLIENTS ───────────────────────────────────────────────────────────────
+function addClient(){
+  const nombre=document.getElementById('cl_nombre').value.trim();
+  if(!nombre){toast('⚠ Ingrese el nombre del cliente');return;}
+  clients.push({
+    nombre,
+    tipo:document.getElementById('cl_tipo').value,
+    doc:document.getElementById('cl_doc').value,
+    email:document.getElementById('cl_email').value,
+    tel:document.getElementById('cl_tel').value,
+    dir:document.getElementById('cl_dir').value,
+    contrib:document.getElementById('cl_contrib').value,
+  });
+  ['cl_nombre','cl_doc','cl_email','cl_tel','cl_dir'].forEach(id=>document.getElementById(id).value='');
+  renderClients();
+  toast('✅ Cliente guardado');
+}
+function removeClient(i){clients.splice(i,1);renderClients();}
+function useClient(i){
+  const c=clients[i];
+  document.getElementById('r_nombre').value=c.nombre;
+  document.getElementById('r_numDoc').value=c.doc;
+  document.getElementById('r_email').value=c.email;
+  document.getElementById('r_tel').value=c.tel;
+  document.getElementById('r_dir').value=c.dir;
+  document.getElementById('r_contrib').value=c.contrib;
+  showTab('factura',document.querySelectorAll('.tab')[0]);
+  toast('✅ Cliente cargado en la factura');
+}
+function renderClients(){
+  const tb=document.getElementById('clients-body');
+  if(!tb)return;
+  tb.innerHTML=clients.map((c,i)=>`<tr>
+    <td>${i+1}</td><td><strong>${c.nombre}</strong></td>
+    <td>${c.tipo}: ${c.doc}</td><td>${c.email}</td><td>${c.tel}</td>
+    <td><span class="badge ${c.contrib==='si'?'badge-ok':'badge-pending'}">${c.contrib==='si'?'Sí':'No'}</span></td>
+    <td style="display:flex;gap:6px">
+      <button class="btn btn-gold btn-sm" onclick="useClient(${i})">Usar</button>
+      <button class="tbl-delete" onclick="removeClient(${i})">✕</button>
+    </td>
+  </tr>`).join('');
+}
+
+// ── REGISTER ──────────────────────────────────────────────────────────────
+function saveToRegister(){
+  const nombre=document.getElementById('r_nombre').value.trim();
+  if(!nombre||rows.length===0){
+    toast('⚠ Complete cliente y al menos un servicio');return;
+  }
+  let sub=0,iva=0;
+  rows.forEach(r=>{const s=r.qty*r.price;sub+=s;iva+=s*r.iva/100;});
+  register.push({
+    fecha: new Date().toLocaleDateString('es-SV'),
+    tipo: document.getElementById('e_tipo').options[document.getElementById('e_tipo').selectedIndex].text,
+    cliente: nombre,
+    sub, iva, total: sub+iva,
+    estado:'Borrador'
+  });
+  renderRegister();
+  toast('✅ DTE guardado en el registro');
+}
+function deleteRegister(i){register.splice(i,1);renderRegister();}
+function renderRegister(){
+  const tb=document.getElementById('register-body');
+  if(!tb)return;
+  let ts=0,ti=0,tt=0;
+  tb.innerHTML=register.map((r,i)=>{
+    ts+=r.sub;ti+=r.iva;tt+=r.total;
+    return `<tr>
+      <td>${i+1}</td><td>${r.fecha}</td><td style="font-size:.78rem">${r.tipo}</td>
+      <td>${r.cliente}</td>
+      <td style="font-family:'DM Mono',monospace">$${r.sub.toFixed(2)}</td>
+      <td style="font-family:'DM Mono',monospace">$${r.iva.toFixed(2)}</td>
+      <td style="font-family:'DM Mono',monospace;font-weight:700">$${r.total.toFixed(2)}</td>
+      <td><span class="badge badge-pending">${r.estado}</span></td>
+      <td><button class="tbl-delete" onclick="deleteRegister(${i})">✕</button></td>
+    </tr>`;
+  }).join('');
+  document.getElementById('reg-tsub').textContent='$'+ts.toFixed(2);
+  document.getElementById('reg-tiva').textContent='$'+ti.toFixed(2);
+  document.getElementById('reg-ttot').textContent='$'+tt.toFixed(2);
+}
+function clearRegister(){if(confirm('¿Limpiar todo el registro?')){register=[];renderRegister();}}
+function exportRegisterCSV(){
+  const header='#,Fecha,Tipo,Cliente,Subtotal,IVA,Total,Estado\n';
+  const rows2=register.map((r,i)=>`${i+1},${r.fecha},${r.tipo},${r.cliente},$${r.sub.toFixed(2)},$${r.iva.toFixed(2)},$${r.total.toFixed(2)},${r.estado}`).join('\n');
+  const blob=new Blob([header+rows2],{type:'text/csv'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download='Registro_DTE.csv';a.click();
+  toast('⬇ CSV descargado');
+}
+
+// ── PREVIEW ───────────────────────────────────────────────────────────────
+function generatePreview(){
+  const nombre_e=document.getElementById('e_nombre').value||'(Emisor)';
+  const nit_e=document.getElementById('e_nit').value||'—';
+  const nombre_r=document.getElementById('r_nombre').value||'(Receptor)';
+  const doc_r=document.getElementById('r_numDoc').value||'—';
+  const tipo=document.getElementById('e_tipo').options[document.getElementById('e_tipo').selectedIndex].text;
+  const fecha=new Date().toLocaleString('es-SV');
+  let sub=0,ivaAmt=0;
+  rows.forEach(r=>{const s=r.qty*r.price;sub+=s;ivaAmt+=s*r.iva/100;});
+  const total=sub+ivaAmt;
+  const pa=document.getElementById('print-area');
+  pa.innerHTML=`
+    <div class="preview-header">
+      <div>
+        <div class="preview-title">${tipo}</div>
+        <div class="preview-sub">factura.gob.sv · Ministerio de Hacienda El Salvador</div>
+        <div style="margin-top:8px;font-size:.82rem;color:var(--muted)">Fecha: ${fecha}</div>
+      </div>
+      <div class="preview-seal">
+        <div class="seal-label">Estado</div>
+        <div style="font-size:1.1rem;margin-top:4px">⏳ Pendiente</div>
+        <div style="font-size:.7rem;margin-top:2px;color:rgba(255,255,255,.6)">Sello de Hacienda</div>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px">
+      <div class="preview-block">
+        <h4>Emisor</h4>
+        <p><strong>${nombre_e}</strong><br>NIT: ${nit_e}</p>
+      </div>
+      <div class="preview-block">
+        <h4>Receptor</h4>
+        <p><strong>${nombre_r}</strong><br>Doc: ${doc_r}</p>
+      </div>
+    </div>
+    <div class="preview-block">
+      <h4>Detalle de Servicios</h4>
+      <table class="preview-tbl">
+        <thead><tr><th>#</th><th>Descripción</th><th>Cant.</th><th>Precio</th><th>IVA</th><th>Subtotal</th></tr></thead>
+        <tbody>${rows.map((r,i)=>{
+          const s=r.qty*r.price;const iv=s*r.iva/100;
+          return `<tr><td>${i+1}</td><td>${r.desc||'—'}</td><td>${r.qty}</td>
+            <td>$${r.price.toFixed(2)}</td><td>${r.iva}%</td><td>$${(s+iv).toFixed(2)}</td></tr>`;
+        }).join('')}</tbody>
+      </table>
+    </div>
+    <div class="preview-total">
+      <div style="font-size:.85rem;font-weight:400;color:var(--muted)">Subtotal: $${sub.toFixed(2)} · IVA: $${ivaAmt.toFixed(2)}</div>
+      <div style="font-size:1.3rem;color:var(--navy)">TOTAL: $${total.toFixed(2)}</div>
+    </div>
+    <div class="preview-qr">
+      ▣ [Código QR — Generado por Hacienda al recibir el DTE]<br>
+      Consulte la validez en: factura.gob.sv
+    </div>
+    <div style="text-align:center;margin-top:12px">
+      <button class="btn btn-primary btn-sm" onclick="window.print()">🖨 Imprimir</button>
+      <button class="btn btn-outline btn-sm" onclick="document.getElementById('print-area').classList.remove('show')">✕ Cerrar</button>
+    </div>`;
+  pa.classList.add('show');
+  pa.scrollIntoView({behavior:'smooth'});
+}
+
+// ── EXPORT JSON ───────────────────────────────────────────────────────────
+function exportJSON(){
+  const tipo=document.getElementById('e_tipo').value;
+  const json={
+    nit: document.getElementById('e_nit').value,
+    nrc: document.getElementById('e_nrc').value,
+    tipoDte: tipo,
+    ambiente: document.getElementById('dte-ambiente').value==='prod'?'01':'00',
+    emisor:{
+      nombre: document.getElementById('e_nombre').value,
+      nit: document.getElementById('e_nit').value,
+      nrc: document.getElementById('e_nrc').value,
+      actividadEconomica: document.getElementById('e_actividad').value,
+      direccion: document.getElementById('e_direccion').value,
+      telefono: document.getElementById('e_tel').value,
+      correo: document.getElementById('e_email').value,
+    },
+    receptor:{
+      tipoDocumento: document.getElementById('r_tipoDoc').value,
+      numDocumento: document.getElementById('r_numDoc').value,
+      nombre: document.getElementById('r_nombre').value,
+      correo: document.getElementById('r_email').value,
+      telefono: document.getElementById('r_tel').value,
+      direccion: document.getElementById('r_dir').value,
+      esContribuyente: document.getElementById('r_contrib').value==='si',
+    },
+    cuerpoDocumento: rows.map((r,i)=>({
+      numItem: i+1,
+      descripcion: r.desc,
+      cantidad: r.qty,
+      precioUni: r.price,
+      tributos: r.iva>0?[{codigo:'20',descripcion:'IVA',valor:+(r.qty*r.price*r.iva/100).toFixed(2)}]:[],
+      subtotal: +(r.qty*r.price).toFixed(2),
+    })),
+    resumen:{
+      totalNoSuj:0, totalExenta:0,
+      totalGravada:+rows.reduce((a,r)=>a+r.qty*r.price*(r.iva>0?1:0),0).toFixed(2),
+      totalIva:+rows.reduce((a,r)=>a+r.qty*r.price*r.iva/100,0).toFixed(2),
+      totalPagar:+rows.reduce((a,r)=>a+r.qty*r.price*(1+r.iva/100),0).toFixed(2),
+    }
+  };
+  const blob=new Blob([JSON.stringify(json,null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download=`DTE_${tipo}_${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+  toast('📤 JSON exportado correctamente');
+}
+
+// ── UTILS ─────────────────────────────────────────────────────────────────
+function clearForm(){
+  if(!confirm('¿Limpiar el formulario?'))return;
+  rows=[];renderRows();
+  document.getElementById('r_nombre').value='';
+  document.getElementById('r_numDoc').value='';
+  document.getElementById('r_email').value='';
+  document.getElementById('r_tel').value='';
+  document.getElementById('r_dir').value='';
+  document.getElementById('print-area').classList.remove('show');
+  toast('🗑 Formulario limpiado');
+}
+function saveLocal(){
+  // placeholder para persistencia futura con localStorage en entorno propio
+}
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3000);
+}
+
+// ── INIT ──────────────────────────────────────────────────────────────────
+document.getElementById('dte-fecha').textContent=new Date().toLocaleString('es-SV');
+addRow('',1,0,13);
+addRow('',1,0,13);
+addRow('',1,0,13);
+renderServicesCatalog();
+</script>
+</body>
+</html>
